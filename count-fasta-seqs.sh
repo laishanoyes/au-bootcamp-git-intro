@@ -1,5 +1,5 @@
 #!/bin/sh
-# Authors: Laisha Noyes
+# Authors: Kiara Rojas Videa
 # How this script should behave:
 #
 # INPUT:   Paths to one or more fasta sequence files
@@ -97,20 +97,13 @@
 total=0
 
 for file in "$@"
-do
-    # Count sequences (lines starting with ">")
-    count=$(grep -c "^>" "$file")
-
-    # Print count and filename only
-    echo "$count $(basename "$file")"
-
-    # Add to running total
-    total=$(expr $total + $count)
-done
-
-# Print grand total
+do 
+	count=$(grep -c "^>" "$file")
+	filename=$(basename "$file")
+	echo "$count $filename"
+	total=$((total + count))
+done 
 echo "$total"
-
 
 
 
